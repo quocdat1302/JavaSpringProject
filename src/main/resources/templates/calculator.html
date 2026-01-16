@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Máy tính Spring Boot</title>
+    <meta charset="UTF-8">
+</head>
+<body>
+<h2>Máy tính đơn giản</h2>
+<form action="/calculate" method="post">
+    <input type="number" name="num1" placeholder="Số a" required step="any">
+
+    <select name="operator">
+        <option value="add">+</option>
+        <option value="subtract">-</option>
+        <option value="multiply">*</option>
+        <option value="divide">/</option>
+    </select>
+
+    <input type="number" name="num2" placeholder="Số b" required step="any">
+
+    <button type="submit">Tính toán</button>
+</form>
+
+<div th:if="${result != null}" style="margin-top: 20px;">
+    <h3>Kết quả: <span th:text="${result}">0</span></h3>
+</div>
+
+<div th:if="${error != null}" style="color: red;">
+    <p th:text="${error}"></p>
+</div>
+</body>
+</html>
