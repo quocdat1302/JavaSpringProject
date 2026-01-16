@@ -1,9 +1,14 @@
     package com.example.project.baitap3.model;
 
     import java.util.List;
-    import jakarta.validation.constraints.*;
 
+    import jakarta.persistence.*;
+    import jakarta.validation.constraints.*;
+    @Entity
+    @Table(name = "tbl_employee")
     public class Employee {
+        @Id
+        @GeneratedValue(strategy = GenerationType.IDENTITY)
         private int id;
         @NotBlank(message = "Họ tên không được để trống")
         @Size(min = 5, message = "Họ tên phải có nhất 5 ký tự")
@@ -18,8 +23,10 @@
 
         private String gender;
         private String department;
+        @ElementCollection
+        @CollectionTable(name = "employee_skills", joinColumns = @JoinColumn(name = "employee_id"))
+        @Column(name = "skill_name")
         private List<String> skills;
-
         public Employee() {}
 
         // Thêm cái này để fix lỗi ở EmployeeJspController

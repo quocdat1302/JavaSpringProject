@@ -5,26 +5,28 @@
 <div th:replace="~{_layout :: menu}"></div>
 
 <div style="padding: 20px;">
-    <h2>Thêm nhân viên mới (Có kiểm tra dữ liệu)</h2>
+    <h2>Quản lý nhân viên </h2>
 
-    <form th:action="@{/baitap6/save}" th:object="${employee}" method="post">
+    <form th:action="@{/baitap8/save}" th:object="${employee}" method="post">
+
+        <input type="hidden" th:field="*{id}" />
 
         <div>
             Họ tên: <input type="text" th:field="*{name}" />
             <br/>
-            <span th:if="${#fields.hasErrors('name')}" th:errors="*{name}" style="color: red; font-size: 14px;"></span>
+            <span th:if="${#fields.hasErrors('name')}" th:errors="*{name}" style="color: red;"></span>
         </div><br>
 
         <div>
             Email: <input type="text" th:field="*{email}" />
             <br/>
-            <span th:if="${#fields.hasErrors('email')}" th:errors="*{email}" style="color: red; font-size: 14px;"></span>
+            <span th:if="${#fields.hasErrors('email')}" th:errors="*{email}" style="color: red;"></span>
         </div><br>
 
         <div>
             Lương: <input type="number" th:field="*{salary}" />
             <br/>
-            <span th:if="${#fields.hasErrors('salary')}" th:errors="*{salary}" style="color: red; font-size: 14px;"></span>
+            <span th:if="${#fields.hasErrors('salary')}" th:errors="*{salary}" style="color: red;"></span>
         </div><br>
 
         <div>Giới tính:
@@ -47,7 +49,10 @@
             <input type="checkbox" th:field="*{skills}" value="Python" /> Python
         </div><br>
 
-        <button type="submit" style="padding: 10px 20px; cursor: pointer;">Lưu lại</button>
+        <button type="submit" style="padding: 10px 20px; background-color: #28a745; color: white; border: none; cursor: pointer;">
+            Lưu vào Cơ sở dữ liệu
+        </button>
+        <a th:href="@{/baitap8/list}" style="margin-left: 10px;">Hủy bỏ</a>
     </form>
 </div>
 
