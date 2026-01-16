@@ -1,10 +1,13 @@
 package com.example.project.baitap6;
 
 import com.example.project.baitap3.model.Employee;
+import jakarta.validation.Valid;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
+import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
@@ -14,42 +17,51 @@ import java.util.Map;
 @RequestMapping("/baitap6")
 public class ThymeleafController {
 
-    // 1. Hiển thị danh sách nhân viên bằng Thymeleaf
+    // Sử dụng ArrayList để có thể .add() nhân viên mới
+    // Chú ý: Dùng Constructor (id, name, salary, email) bạn vừa thêm vào Model
+    private static List<Employee> employeeList = new ArrayList<>(Arrays.asList(
+            new Employee(1, "Lê Tấn Quốc Đạt", 1600.0, "dat@gmail.com"),
+            new Employee(2, "Nguyễn Văn A", 900.0, "a@gmail.com"),
+            new Employee(3, "Trần Thị B", 1200.0, "b@gmail.com")
+    ));
+
     @GetMapping("/list")
     public String listEmployees(Model model) {
-        List<Employee> list = Arrays.asList(
-                new Employee(1, "Lê Tấn Quốc Đạt", 1600),
-                new Employee(2, "Nguyễn Văn A", 900),
-                new Employee(3, "Trần Thị B", 1100),
-                new Employee(4, "Phạm Mỹ D", 1400),
-                new Employee(5, "Hoàng Văn E", 2000)
-        );
-        model.addAttribute("employees", list);
-        // Trỏ đến file src/main/resources/templates/list-employees.html
+        model.addAttribute("employees", employeeList);
         return "list-employees";
     }
 
-    // 2. Hiển thị form thêm mới nhân viên bằng Thymeleaf
     @GetMapping("/add")
     public String showForm(Model model) {
         model.addAttribute("employee", new Employee());
+        prepareDepartments(model);
+        return "add-employee";
+    }
 
-        // Chuẩn bị dữ liệu Map cho Select box Phòng ban
+    @PostMapping("/save")
+    public String saveEmployee(@Valid @ModelAttribute("employee") Employee employee,
+                               BindingResult result,
+                               Model model) {
+        if (result.hasErrors()) {
+            prepareDepartments(model);
+            return "add-employee";
+        }
+
+        // Logic tự tăng ID và thêm vào danh sách chung
+        int newId = employeeList.isEmpty() ? 1 : employeeList.get(employeeList.size() - 1).getId() + 1;
+        employee.setId(newId);
+
+        employeeList.add(employee);
+
+        // Chuyển hướng về trang danh sách để thấy người mới
+        return "redirect:/baitap6/list";
+    }
+
+    private void prepareDepartments(Model model) {
         Map<String, String> departments = new HashMap<>();
         departments.put("CNTT", "Công nghệ thông tin");
         departments.put("NS", "Nhân sự");
         departments.put("KD", "Kinh doanh");
         model.addAttribute("deptMap", departments);
-
-        // Trỏ đến file src/main/resources/templates/add-employee.html
-        return "add-employee";
-    }
-
-    // 3. Xử lý lưu form và hiển thị kết quả
-    @PostMapping("/save")
-    public String saveEmployee(@ModelAttribute("employee") Employee employee, Model model) {
-        model.addAttribute("empData", employee);
-        // Trỏ đến file src/main/resources/templates/result-thymeleaf.html
-        return "result-thymeleaf";
     }
 }

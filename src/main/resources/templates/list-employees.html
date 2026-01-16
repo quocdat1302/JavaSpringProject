@@ -13,17 +13,15 @@
         <tr style="background-color: #f2f2f2;">
             <th>ID</th>
             <th>Họ Tên</th>
-            <th>Lương</th>
+            <th>Email</th> <th>Lương</th>
             <th>Xếp loại</th>
         </tr>
         </thead>
         <tbody>
-        <tr th:each="emp : ${employees}"
-            th:class="${emp.salary > 1000 ? 'high-salary' : ''}">
-
-            <td th:text="${emp.id}">1</td>
-            <td th:text="${emp.name}">Tên nhân viên</td>
-            <td th:text="${emp.salary + ' $'}">0 $</td>
+        <tr th:each="emp : ${employees}" th:class="${emp.salary > 1000 ? 'high-salary' : ''}">
+            <td th:text="${emp.id}"></td>
+            <td th:text="${emp.name}"></td>
+            <td th:text="${emp.email}"></td> <td th:text="${emp.salary + ' $'}"></td>
             <td>
                 <span th:if="${emp.salary >= 1500}" style="color: blue; font-weight: bold;">Giỏi</span>
                 <span th:unless="${emp.salary >= 1500}">Khá</span>

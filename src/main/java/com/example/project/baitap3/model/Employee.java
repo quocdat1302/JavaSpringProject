@@ -1,34 +1,53 @@
-package com.example.project.baitap3.model;
+    package com.example.project.baitap3.model;
 
-import java.util.List;
+    import java.util.List;
+    import jakarta.validation.constraints.*;
 
-public class Employee {
-    private int id;
-    private String name;
-    private double salary;
-    private String gender;      // Giới tính
-    private String department;  // Phòng ban
-    private List<String> skills; // Kỹ năng
+    public class Employee {
+        private int id;
+        @NotBlank(message = "Họ tên không được để trống")
+        @Size(min = 5, message = "Họ tên phải có nhất 5 ký tự")
+        private String name;
 
-    public Employee() {}
+        @Min(value = 100, message = "Lương tối thiểu phải là 100")
+        private double salary;
 
-    public Employee(int id, String name, double salary) {
-        this.id = id;
-        this.name = name;
-        this.salary = salary;
+        @NotBlank(message = "Email không được để trống")
+        @Email(message = "Email không đúng định dạng (ví dụ: abc@gmail.com)")
+        private String email;
+
+        private String gender;
+        private String department;
+        private List<String> skills;
+
+        public Employee() {}
+
+        // Thêm cái này để fix lỗi ở EmployeeJspController
+        public Employee(int id, String name, double salary) {
+            this.id = id;
+            this.name = name;
+            this.salary = salary;
+        }
+
+        public Employee(int id, String name, double salary, String email) {
+            this.id = id;
+            this.name = name;
+            this.salary = salary;
+            this.email = email;
+        }
+        // Các Getter và Setter (Bắt buộc phải có đủ cho tất cả các trường)
+        public int getId() { return id; }
+        public void setId(int id) { this.id = id; }
+        public String getName() { return name; }
+        public void setName(String name) { this.name = name; }
+        public double getSalary() { return salary; }
+        public void setSalary(double salary) { this.salary = salary; }
+        public String getGender() { return gender; }
+        public void setGender(String gender) { this.gender = gender; }
+        public String getDepartment() { return department; }
+        public void setDepartment(String department) { this.department = department; }
+        public List<String> getSkills() { return skills; }
+        public void setSkills(List<String> skills) { this.skills = skills; }
+        public String getEmail() { return email; }
+        public void setEmail(String email) { this.email = email; }
     }
-
-    // Các Getter và Setter (Bắt buộc phải có đủ cho tất cả các trường)
-    public int getId() { return id; }
-    public void setId(int id) { this.id = id; }
-    public String getName() { return name; }
-    public void setName(String name) { this.name = name; }
-    public double getSalary() { return salary; }
-    public void setSalary(double salary) { this.salary = salary; }
-    public String getGender() { return gender; }
-    public void setGender(String gender) { this.gender = gender; }
-    public String getDepartment() { return department; }
-    public void setDepartment(String department) { this.department = department; }
-    public List<String> getSkills() { return skills; }
-    public void setSkills(List<String> skills) { this.skills = skills; }
-}

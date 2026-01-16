@@ -4,32 +4,52 @@
 <body>
 <div th:replace="~{_layout :: menu}"></div>
 
-<h2>Thêm nhân viên mới</h2>
-<form th:action="@{/baitap6/save}" th:object="${employee}" method="post">
-    <div>Họ tên: <input type="text" th:field="*{name}" /></div><br>
+<div style="padding: 20px;">
+    <h2>Thêm nhân viên mới (Có kiểm tra dữ liệu)</h2>
 
-    <div>Giới tính:
-        <input type="radio" th:field="*{gender}" value="Nam" /> Nam
-        <input type="radio" th:field="*{gender}" value="Nữ" /> Nữ
-    </div><br>
+    <form th:action="@{/baitap6/save}" th:object="${employee}" method="post">
 
-    <div>Phòng ban:
-        <select th:field="*{department}">
-            <option value="">-- Chọn --</option>
-            <option th:each="entry : ${deptMap.entrySet()}"
-                    th:value="${entry.key}"
-                    th:text="${entry.value}"></option>
-        </select>
-    </div><br>
+        <div>
+            Họ tên: <input type="text" th:field="*{name}" />
+            <br/>
+            <span th:if="${#fields.hasErrors('name')}" th:errors="*{name}" style="color: red; font-size: 14px;"></span>
+        </div><br>
 
-    <div>Kỹ năng:
-        <input type="checkbox" th:field="*{skills}" value="Java" /> Java
-        <input type="checkbox" th:field="*{skills}" value="C#" /> C#
-        <input type="checkbox" th:field="*{skills}" value="Python" /> Python
-    </div><br>
+        <div>
+            Email: <input type="text" th:field="*{email}" />
+            <br/>
+            <span th:if="${#fields.hasErrors('email')}" th:errors="*{email}" style="color: red; font-size: 14px;"></span>
+        </div><br>
 
-    <button type="submit">Lưu lại</button>
-</form>
+        <div>
+            Lương: <input type="number" th:field="*{salary}" />
+            <br/>
+            <span th:if="${#fields.hasErrors('salary')}" th:errors="*{salary}" style="color: red; font-size: 14px;"></span>
+        </div><br>
+
+        <div>Giới tính:
+            <input type="radio" th:field="*{gender}" value="Nam" /> Nam
+            <input type="radio" th:field="*{gender}" value="Nữ" /> Nữ
+        </div><br>
+
+        <div>Phòng ban:
+            <select th:field="*{department}">
+                <option value="">-- Chọn --</option>
+                <option th:each="entry : ${deptMap.entrySet()}"
+                        th:value="${entry.key}"
+                        th:text="${entry.value}"></option>
+            </select>
+        </div><br>
+
+        <div>Kỹ năng:
+            <input type="checkbox" th:field="*{skills}" value="Java" /> Java
+            <input type="checkbox" th:field="*{skills}" value="C#" /> C#
+            <input type="checkbox" th:field="*{skills}" value="Python" /> Python
+        </div><br>
+
+        <button type="submit" style="padding: 10px 20px; cursor: pointer;">Lưu lại</button>
+    </form>
+</div>
 
 <div th:replace="~{_layout :: footer}"></div>
 </body>
