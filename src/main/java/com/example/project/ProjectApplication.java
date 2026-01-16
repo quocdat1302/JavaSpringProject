@@ -1,13 +1,13 @@
-package com.example.baitap1;
+package com.example.project;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
 @SpringBootApplication
-public class Baitap1Application {
+public class ProjectApplication {
 
 	public static void main(String[] args) {
-		SpringApplication.run(Baitap1Application.class, args);
+		SpringApplication.run(ProjectApplication.class, args);
 	}
 
 }

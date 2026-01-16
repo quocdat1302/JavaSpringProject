@@ -1,4 +1,4 @@
-package com.example.baitap1;
+package com.example.project;
 
 
 public interface GreetingService {

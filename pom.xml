@@ -9,10 +9,8 @@
 		<relativePath/> <!-- lookup parent from repository -->
 	</parent>
 	<groupId>com.example</groupId>
-	<artifactId>baitap1</artifactId>
-	<version>0.0.1-SNAPSHOT</version>
-	<name>baitap1</name>
-	<description>Demo project for Spring Boot</description>
+	<artifactId>project</artifactId> <version>0.0.1-SNAPSHOT</version>
+	<name>project</name> <description>Dự án tổng hợp bài tập Java Spring</description>
 	<url/>
 	<licenses>
 		<license/>

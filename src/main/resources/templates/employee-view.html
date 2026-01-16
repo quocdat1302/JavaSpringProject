@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <title>Danh sách nhân viên</title>
+  <style>
+    table { border-collapse: collapse; width: 50%; }
+    th, td { border: 1px solid black; padding: 8px; text-align: left; }
+  </style>
+</head>
+<body>
+<h2>Thông tin 1 nhân viên</h2>
+<p>ID: <span th:text="${singleEmployee.id}"></span></p>
+<p>Tên: <span th:text="${singleEmployee.name}"></span></p>
+<p>Lương: <span th:text="${singleEmployee.salary}"></span></p>
+
+<hr>
+
+<h2>Danh sách 5 nhân viên (Thử thách)</h2>
+<table>
+  <thead>
+  <tr>
+    <th>ID</th>
+    <th>Họ Tên</th>
+    <th>Lương ($)</th>
+  </tr>
+  </thead>
+  <tbody>
+  <tr th:each="emp : ${employeeList}">
+    <td th:text="${emp.id}">1</td>
+    <td th:text="${emp.name}">Tên</td>
+    <td th:text="${emp.salary}">0</td>
+  </tr>
+  </tbody>
+</table>
+</body>
+</html>
