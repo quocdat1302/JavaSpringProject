@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{_layout :: head}"></head>
+<body>
+<div th:replace="~{_layout :: menu}"></div>
+
+<div style="margin: 20px;">
+  <h2>Kết quả đăng ký (Thymeleaf)</h2>
+  <p>Họ tên: <span th:text="${empData.name}"></span></p>
+  <p>Giới tính: <span th:text="${empData.gender}"></span></p>
+  <p>Phòng ban: <span th:text="${empData.department}"></span></p>
+  <p>Kỹ năng:
+  <ul>
+    <li th:each="s : ${empData.skills}" th:text="${s}"></li>
+  </ul>
+  </p>
+  <a th:href="@{/baitap6/add}">Quay lại thêm mới</a>
+</div>
+
+<div th:replace="~{_layout :: footer}"></div>
+</body>
+</html>

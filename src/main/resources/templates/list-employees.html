@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{_layout :: head}"></head>
+
+<body>
+<div th:replace="~{_layout :: menu}"></div>
+
+<div style="padding: 20px;">
+    <h2>Danh sách nhân viên (Thymeleaf)</h2>
+
+    <table border="1" style="width: 100%; border-collapse: collapse;">
+        <thead>
+        <tr style="background-color: #f2f2f2;">
+            <th>ID</th>
+            <th>Họ Tên</th>
+            <th>Lương</th>
+            <th>Xếp loại</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="emp : ${employees}"
+            th:class="${emp.salary > 1000 ? 'high-salary' : ''}">
+
+            <td th:text="${emp.id}">1</td>
+            <td th:text="${emp.name}">Tên nhân viên</td>
+            <td th:text="${emp.salary + ' $'}">0 $</td>
+            <td>
+                <span th:if="${emp.salary >= 1500}" style="color: blue; font-weight: bold;">Giỏi</span>
+                <span th:unless="${emp.salary >= 1500}">Khá</span>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+
+    <p th:if="${#lists.isEmpty(employees)}">Danh sách trống!</p>
+</div>
+
+<div th:replace="~{_layout :: footer}"></div>
+</body>
+</html>

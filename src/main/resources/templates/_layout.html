@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:fragment="head">
+    <meta charset="UTF-8">
+    <title>My Project</title>
+    <style>
+        nav { background: #333; padding: 10px; }
+        nav a { color: white; margin-right: 15px; text-decoration: none; }
+        footer { margin-top: 20px; border-top: 1px solid #ccc; padding: 10px; text-align: center; }
+        .high-salary { color: red; font-weight: bold; }
+    </style>
+</head>
+<body>
+<nav th:fragment="menu">
+    <a th:href="@{/baitap6/list}">Danh sách nhân viên</a>
+    <a th:href="@{/baitap6/add}">Thêm nhân viên</a>
+</nav>
+
+<footer th:fragment="footer">
+    <p>&copy; 2026 - Bản quyền thuộc về Project của bạn</p>
+</footer>
+</body>
+</html>

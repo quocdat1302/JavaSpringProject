@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{_layout :: head}"></head>
+<body>
+<div th:replace="~{_layout :: menu}"></div>
+
+<h2>Thêm nhân viên mới</h2>
+<form th:action="@{/baitap6/save}" th:object="${employee}" method="post">
+    <div>Họ tên: <input type="text" th:field="*{name}" /></div><br>
+
+    <div>Giới tính:
+        <input type="radio" th:field="*{gender}" value="Nam" /> Nam
+        <input type="radio" th:field="*{gender}" value="Nữ" /> Nữ
+    </div><br>
+
+    <div>Phòng ban:
+        <select th:field="*{department}">
+            <option value="">-- Chọn --</option>
+            <option th:each="entry : ${deptMap.entrySet()}"
+                    th:value="${entry.key}"
+                    th:text="${entry.value}"></option>
+        </select>
+    </div><br>
+
+    <div>Kỹ năng:
+        <input type="checkbox" th:field="*{skills}" value="Java" /> Java
+        <input type="checkbox" th:field="*{skills}" value="C#" /> C#
+        <input type="checkbox" th:field="*{skills}" value="Python" /> Python
+    </div><br>
+
+    <button type="submit">Lưu lại</button>
+</form>
+
+<div th:replace="~{_layout :: footer}"></div>
+</body>
+</html>
